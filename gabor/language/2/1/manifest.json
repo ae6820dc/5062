@@ -1,1 +1,16 @@
-{"name":"Mondatgenerátor","short_name":"Mondatgenerátor","id":"./","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#ffffff","theme_color":"#ffffff","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{
+  "name": "Mondatgenerátor",
+  "short_name": "Mondatgenerátor",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "lang": "hu",
+  "description": "Kétnyelvű mondatgyakorlás felolvasással"
+}

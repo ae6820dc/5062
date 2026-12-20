@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="hu">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mondatgenerátor · Dokumentáció</title>
+  <style>
+    body {
+      font: 17px/1.6 system-ui;
+      color: #162336;
+      max-width: 48rem;
+      margin: auto;
+      padding: 1rem;
+      overflow-wrap: anywhere;
+    }
+    h1,
+    h2 {
+      line-height: 1.2;
+    }
+    h2 {
+      margin-top: 2em;
+    }
+    a {
+      color: #145686;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: clamp(13px, 3vw, 17px);
+    }
+    td,
+    th {
+      text-align: right;
+      border-bottom: 1px solid #ccd5de;
+      padding: 0.35rem;
+    }
+    tr > :first-child {
+      text-align: left;
+    }
+    code {
+      font-size: 0.9em;
+    }
+    aside {
+      background: #f2f5f8;
+      padding: 1rem;
+      border-radius: 1rem;
+    }
+  </style>
+  <a href="index.html">← Vissza a gyakorláshoz</a>
+  <h1>Mondatgenerátor</h1>
+  <p>Magyar–német · 2.0 · Program ID <code>a9d274c0e8f631b5</code></p>
+  <aside>
+    Mind a 12 forrásfájlt feldolgoztuk. Az 5 425 aktív szópár a két egynyelvű
+    szólista ellenőrizhető részét fedi le. Az automatikus szótári ellenőrzés
+    mellett további nyelvi lektorálás szükséges.
+  </aside>
+  <h2>Gyakorlás</h2>
+  <p>
+    Induláskor megjelenik egy pár. Az Új véletlen mondat leállítja a futó
+    ciklust. Automatikus módban a két felolvasást a beszédmotor befejezési
+    eseménye és a kiválasztott szünet követi. A Leállítás törli a várakozást,
+    megszakítja a hangot és érvényteleníti a régi eseményeket.
+  </p>
+  <p>
+    A ⋮ menüben állítható a sebesség, a két szünet, a sorrend, a szerkezeti
+    hossz, a nehézség és a négy mondattípus. A felszólítás a nehézségtől
+    függetlenül választható. A megosztás az alkalmazás címét küldi. A
+    beállítások és a számlálók helyben maradnak. A statisztika nullázását külön
+    meg kell erősíteni. A beszédidő a beszéd kezdetétől a végéig vagy
+    megszakításáig mért idő, a szüneteket az automatikus üzem ideje tartalmazza.
+  </p>
+  <h2>Források és lefedettség</h2>
+  <p>
+    Az
+    <a
+      href="https://github.com/ae6820dc/9062/tree/eab635aff1fce8625cc19686ee9ffd43bed8771c/news"
+      >ae6820dc/9062</a
+    >
+    tároló news/1 és news/3 könyvtárainak 1–6. változatában nyelvenként hat
+    azonos tartalmú fájl volt. A magyar fejléc 97 663-at ír, a tényleges
+    bejegyzésszám 97 581. A források együtt 30 997 734 bájtosak.
+  </p>
+  <table>
+    <tr>
+      <th>Tétel</th>
+      <th>Magyar</th>
+      <th>Német</th>
+    </tr>
+    <tr>
+      <td>Egy példány</td>
+      <td>97 581</td>
+      <td>250 476</td>
+    </tr>
+    <tr>
+      <td>Mind a hat</td>
+      <td>585 486</td>
+      <td>1 502 856</td>
+    </tr>
+    <tr>
+      <td>Egyedi</td>
+      <td>92 453</td>
+      <td>250 476</td>
+    </tr>
+    <tr>
+      <td>Van morfológiai adat</td>
+      <td>89 040</td>
+      <td>54 985</td>
+    </tr>
+    <tr>
+      <td>Aktív szótári alak</td>
+      <td>4 688</td>
+      <td>4 591</td>
+    </tr>
+    <tr>
+      <td>Párosításra vár</td>
+      <td>87 765</td>
+      <td>245 885</td>
+    </tr>
+  </table>
+  <p>
+    A 2 088 342 sorból 342 929 különböző nyelv–alak tétel maradt az
+    NFC-normalizálás, a Hunspell-jelölések leválasztása és az ismétlések
+    kiszűrése után. A kis- és nagybetűt megkülönböztetjük a német főnevek és a
+    tulajdonnevek miatt. A szókapcsolat egy tétel. Az aktív arány a párosított
+    felszíni alakok hányada. A kézzel ellenőrzött nyelvtani segédszavak és
+    paradigmák ezen felül állnak rendelkezésre.
+  </p>
+  <p>
+    A morph-hu és morph-de JSON-állományok a lemmákat, lehetséges szófajokat és
+    alaktani kapcsolatokat őrzik. A magyar szótár sorszámait a megfelelő
+    LibreOffice hu_HU.aff AM táblája oldja fel. A tőszám a különböző kapcsolt
+    lemmákat és töveket méri, a ragozott alakok száma legalább egy ilyen
+    elemzéssel bíró szóalakokat jelöl. Többértelmű alak mindkét csoportban
+    előfordulhat.
+  </p>
+  <p>
+    A párosítás feltétele a német Wikiszótár közvetlen magyar fordítása, mindkét
+    oldalon azonos szófajú címszó az angol Wikiszótárban és közös rövid angol
+    jelentés. Kizárjuk a minősített és az ismert hibás találatokat. A pending-hu
+    és pending-de fájl tartalmazza a kimaradt alakokat, a review.json a további
+    vizsgálatra váró fordítási jelölteket. Ezeket a kliens nem tölti le.
+  </p>
+  <h2>Nyelvi modell</h2>
+  <p>
+    A pairs.json sorai a magyar és német szót, a szófajt, majd ahol elérhető, a
+    magyar -ról/-ről alakot, a német tárgyeset névelőjét és alakját, a magyar
+    tárgyesetet, a közös kategóriákat, a német alanyeset névelőjét és a részes
+    esetet tárolják. A dictionary.js adja a további szereplőket, körülményeket,
+    névelős tárgyakat, fokozott tulajdonságokat és igealakokat.
+  </p>
+  <p>
+    A semantics.js az olvasást szöveghez, a rajzolást ábrázolható tárgyhoz, a
+    fényképezést megfelelő közös kategóriákhoz köti. 3 270 főnévpár használható
+    beszéd vagy írás témájaként. A meséléshez igazolt részes eset is kell.
+    Minden pár szerepelhet nyelvtanulási feladatként, amelyben az alany egy
+    idézett szópárt elemez. Ez a keret mindkét nyelven ugyanazt a két szót
+    idézi. Az idézet idegen nyelvű részének kiejtése hangfüggő. A szótári igék
+    többségét csak így használjuk.
+  </p>
+  <p>
+    A grammar.js közös alanyt, módot, időt, körülményt, típust és jelentéstani
+    keretet választ. A megvalósítás külön kezeli többek között a magyar
+    határozott és általános ragozást, a német kérdő szórendet, a kein és nicht
+    választását és a mellékmondati igehelyet. Jelen és múlt idő, kijelentő,
+    feltételes és felszólító mód szerepel. A választás a crypto.getRandomValues
+    visszautasításos mintavételével történik, hiányában Math.random
+    segítségével. A keretek azonos eséllyel választhatók típusonként, így a
+    kisebb csoportok is gyakran előfordulnak. A közvetlen ismétlést mindkét
+    nyelven kizárjuk.
+  </p>
+  <h2>Kapacitás</h2>
+  <p>
+    A modell véges, legfeljebb egy mellékmondattal. A 8 keret és 3 hossz 24
+    szerkezeti családot ad. Hat névvel ellátott szűrő szabályozza a helyet, az
+    időt, a személyt, a módot, a körülményt és az egyeztetést. Az egyedi
+    ragozási és szórendi műveleteket a szűrőszám nem tartalmazza. A 8
+    jelentéstani kapcsolat 6 szerepkategóriát használ.
+  </p>
+  <ul>
+    <li>
+      A nyers felső korlát 9 130 361 856. Az alanyok, körülmények, idő–mód
+      alakok, típusok, hosszak, keretek és a keretlisták összes bővítményének
+      szorzata érvénytelen és többszörös utakat is tartalmaz.
+    </li>
+    <li>
+      A nyelvtani keretekben 217 150 266 pár fér el. Ezen a szinten az azonos
+      esetű és határozottságú olvasási és rajzolási tárgyak felcserélhetők. A
+      többi szerep eleve az adott kerethez kötött.
+    </li>
+    <li>
+      A jelentéstani szűrés után a modell 216 734 634 párt, 202 558 950 magyar
+      és 197 973 672 német szöveget enged meg. Ezek a modell szerinti
+      darabszámok, a természetességüket külön kell megítélni.
+    </li>
+  </ul>
+  <p>
+    A stats.js a személy szerint csoportosított alanyokat, a behelyettesítési
+    hellyel ellátott szövegvázakat és a bővítményeket külön halmazokban egyesíti
+    nyelvenként és páronként. Az egyedi halmazméretek szorzatait BigInt
+    értékekkel összegzi a háttérszál. A számítás feltétele, hogy a különböző
+    vázak behelyettesítve is elkülönüljenek. Új, átfedő szerkezeteknél az
+    azonossági szabályokat újra kell ellenőrizni.
+  </p>
+  <p>
+    Az egyszeri bejárás becslése 150 szó/perc alapsebességgel, 1 és 2
+    másodperces szünetekkel kb. 2 036 507 587 másodperc, 565 697 óra, 23 571 nap
+    vagy 64,53 év. A számítás a szövegrészek szószámát súlyozza
+    előfordulásaikkal, a különálló gondolatjelet kihagyja. A véletlen gyakorlás
+    nem szavatolja az egyszeri bejárást.
+  </p>
+  <h2>Telepítés és frissítés</h2>
+  <p>
+    Nyisd meg az alkalmazást online HTTPS-en. Androidon, Windows alatt és más
+    támogató böngészőkben válaszd a telepítést, iPhone-on és iPaden a Safari
+    megosztási menüjében a Főképernyőhöz adást. Az első sikeres gyorsítótárazás
+    után az aktív szótár és a generálás offline elérhető. A felolvasáshoz
+    telepíts helyi magyar és német hangot. A frissítéshez zárd be a régi
+    példányokat és nyisd meg újra az alkalmazást. A böngésző adatainak törlése a
+    mentéseket is eltávolítja.
+  </p>
+  <h2>Ellenőrzés és bővítés</h2>
+  <p>
+    A <code>node test.mjs</code> ellenőrizte a leltárt, hét elvárt fordítást, a
+    korlátozásokat, a BigInt műveleteket, egy kis szótár rövid mondatait teljes
+    bejárással és 10 000 véletlen generálást. A
+    <code>python -m http.server 8117</code> mellett a
+    <code>python browser_test.py</code> Playwright és Chromium használatával
+    ellenőrizte a mentést, a szimulált beszédeseményeket, a leállítást, a
+    nullázást, az offline újratöltést és három kijelzőszélességet. Mindkét teszt
+    sikeres. A fizikai készülékes telepítés, a hangminőség és a teljes szótár
+    kézi lektorálása még ellenőrzendő. Többjelentésű szavaknál, ritka alakoknál
+    és szokatlan helyzetekben maradhat eltérés.
+  </p>
+  <p>
+    Újraépítéshez futtasd ebben a könyvtárban a
+    <code>python sources.py /tmp/lex</code>, majd a
+    <code>python build.py /út/9062/news /tmp/lex</code> parancsot. A letöltés
+    több GB lehet. A forráskiadások változhatnak. Új kiadásnál frissítsd a
+    dokumentált számokat és az sw.js véletlen hexadecimális
+    gyorsítótár-azonosítóját, a régit vedd fel az old listába. A mentési
+    kulcsokat hagyd érintetlenül.
+  </p>
+  <h2>Adatforrások és licencek</h2>
+  <p>
+    Magyar Ispell, Németh László és Godó Ferenc, 2025, módosított szólista és
+    morfológiai adatok. <a href="dictionary-source.txt">Forrás</a> ·
+    <a href="dictionary-license.txt">MPL 2.0</a>. A német szólista az igerman98
+    és a frami átdolgozása, Bjoern Jacke és Franz Michael Baumann munkája.
+    <a href="LICENSE-DICTIONARY.txt">Forrás</a> ·
+    <a href="GPL-2.0-DICTIONARY.txt">GPL 2 vagy 3</a>.
+  </p>
+  <p>
+    A kapcsolt nyelvi adatok a
+    <a href="https://en.wiktionary.org/">Wiktionary</a> és a
+    <a href="https://de.wiktionary.org/">Wiktionary német kiadása</a>
+    szerkesztőinek munkáiból kiválasztott, átalakított és összekapcsolt
+    kivonatok,
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+    alatt. A címszavak laptörténete a forrásoldalakon érhető el. Kinyerés a
+    Kaikki.org <a href="https://kaikki.org/dictionary/Hungarian/">magyar</a>,
+    <a href="https://kaikki.org/dictionary/German/">német</a> és
+    <a href="https://kaikki.org/dewiktionary/Deutsch/">német nyelvű</a>
+    adatállományaiból a Wiktextract segítségével.
+  </p>
+</html>

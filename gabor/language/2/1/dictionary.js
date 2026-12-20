@@ -1,728 +1,234 @@
-const vocabulary={
-  "subjects": [
-    [
-      "A tanár",
-      "Der Lehrer"
-    ],
-    [
-      "A diák",
-      "Der Schüler"
-    ],
-    [
-      "Az orvos",
-      "Der Arzt"
-    ],
-    [
-      "A szomszéd",
-      "Der Nachbar"
-    ],
-    [
-      "A nővérem",
-      "Meine Schwester"
-    ],
-    [
-      "A barátom",
-      "Mein Freund"
-    ],
-    [
-      "A szakács",
-      "Der Koch"
-    ],
-    [
-      "A mérnök",
-      "Der Ingenieur"
-    ],
-    [
-      "A lány",
-      "Das Mädchen"
-    ],
-    [
-      "A fiú",
-      "Der Junge"
-    ],
-    [
-      "Az édesanyám",
-      "Meine Mutter"
-    ],
-    [
-      "Az édesapám",
-      "Mein Vater"
-    ],
-    [
-      "A könyvtáros",
-      "Der Bibliothekar"
-    ],
-    [
-      "A pincér",
-      "Der Kellner"
-    ],
-    [
-      "A festő",
-      "Der Maler"
-    ],
-    [
-      "A zenész",
-      "Der Musiker"
-    ],
-    [
-      "A rendőr",
-      "Der Polizist"
-    ],
-    [
-      "A szerelő",
-      "Der Mechaniker"
-    ],
-    [
-      "A kertész",
-      "Der Gärtner"
-    ],
-    [
-      "A postás",
-      "Der Briefträger"
-    ],
-    [
-      "A fordító",
-      "Der Übersetzer"
-    ],
-    [
-      "A kutató",
-      "Der Forscher"
-    ],
-    [
-      "A gyógyszerész",
-      "Der Apotheker"
-    ],
-    [
-      "A fodrász",
-      "Der Friseur"
-    ],
-    [
-      "A turista",
-      "Der Tourist"
-    ],
-    [
-      "A sportoló",
-      "Der Sportler"
-    ],
-    [
-      "A kollégám",
-      "Mein Kollege"
-    ],
-    [
-      "A nagymamám",
-      "Meine Großmutter"
-    ],
-    [
-      "A nagypapám",
-      "Mein Großvater"
-    ],
-    [
-      "A testvérem",
-      "Mein Geschwisterteil"
-    ],
-    [
-      "A titkárnő",
-      "Die Sekretärin"
-    ],
-    [
-      "A nővér",
-      "Die Krankenschwester"
-    ],
-    [
-      "A tanárnő",
-      "Die Lehrerin"
-    ],
-    [
-      "A diáklány",
-      "Die Schülerin"
-    ],
-    [
-      "A doktornő",
-      "Die Ärztin"
-    ],
-    [
-      "A szomszédasszony",
-      "Die Nachbarin"
-    ],
-    [
-      "A barátnőm",
-      "Meine Freundin"
-    ],
-    [
-      "A művész",
-      "Der Künstler"
-    ],
-    [
-      "A fotós",
-      "Der Fotograf"
-    ],
-    [
-      "Az újságíró",
-      "Der Journalist"
-    ],
-    [
-      "A programozó",
-      "Der Programmierer"
-    ],
-    [
-      "Az építész",
-      "Der Architekt"
-    ],
-    [
-      "A boltos",
-      "Der Ladenbesitzer"
-    ],
-    [
-      "A vendég",
-      "Der Gast"
-    ],
-    [
-      "A vásárló",
-      "Der Kunde"
-    ],
-    [
-      "Az utas",
-      "Der Fahrgast"
-    ],
-    [
-      "A munkás",
-      "Der Arbeiter"
-    ],
-    [
-      "A szerző",
-      "Der Autor"
-    ],
-    [
-      "A színész",
-      "Der Schauspieler"
-    ],
-    [
-      "A színésznő",
-      "Die Schauspielerin"
-    ]
-  ],
-  "times": [
-    [
-      "reggel",
-      "morgens"
-    ],
-    [
-      "este",
-      "abends"
-    ],
-    [
-      "délután",
-      "nachmittags"
-    ],
-    [
-      "mindennap",
-      "jeden Tag"
-    ],
-    [
-      "néha",
-      "manchmal"
-    ],
-    [
-      "gyakran",
-      "oft"
-    ],
-    [
-      "ma",
-      "heute"
-    ],
-    [
-      "holnap",
-      "morgen"
-    ],
-    [
-      "hétfőn",
-      "am Montag"
-    ],
-    [
-      "kedden",
-      "am Dienstag"
-    ],
-    [
-      "szerdán",
-      "am Mittwoch"
-    ],
-    [
-      "csütörtökön",
-      "am Donnerstag"
-    ],
-    [
-      "pénteken",
-      "am Freitag"
-    ],
-    [
-      "szombaton",
-      "am Samstag"
-    ],
-    [
-      "vasárnap",
-      "am Sonntag"
-    ],
-    [
-      "délelőtt",
-      "vormittags"
-    ],
-    [
-      "délben",
-      "mittags"
-    ],
-    [
-      "éjszaka",
-      "nachts"
-    ],
-    [
-      "hétvégén",
-      "am Wochenende"
-    ],
-    [
-      "minden reggel",
-      "jeden Morgen"
-    ],
-    [
-      "minden este",
-      "jeden Abend"
-    ],
-    [
-      "ezen a héten",
-      "diese Woche"
-    ],
-    [
-      "jövő héten",
-      "nächste Woche"
-    ],
-    [
-      "nyáron",
-      "im Sommer"
-    ],
-    [
-      "télen",
-      "im Winter"
-    ],
-    [
-      "tavasszal",
-      "im Frühling"
-    ],
-    [
-      "ősszel",
-      "im Herbst"
-    ],
-    [
-      "rendszeresen",
-      "regelmäßig"
-    ],
-    [
-      "ritkán",
-      "selten"
-    ],
-    [
-      "most",
-      "jetzt"
-    ]
-  ],
-  "actions": [
-    [
-      "könyvet olvas",
-      "liest",
-      "ein Buch"
-    ],
-    [
-      "kávét iszik",
-      "trinkt",
-      "Kaffee"
-    ],
-    [
-      "zenét hallgat",
-      "hört",
-      "Musik"
-    ],
-    [
-      "levelet ír",
-      "schreibt",
-      "einen Brief"
-    ],
-    [
-      "filmet néz",
-      "schaut",
-      "einen Film"
-    ],
-    [
-      "kenyeret vásárol",
-      "kauft",
-      "Brot"
-    ],
-    [
-      "sétálni megy",
-      "geht",
-      "spazieren"
-    ],
-    [
-      "németül tanul",
-      "lernt",
-      "Deutsch"
-    ],
-    [
-      "teát készít",
-      "macht",
-      "Tee"
-    ],
-    [
-      "vizet iszik",
-      "trinkt",
-      "Wasser"
-    ],
-    [
-      "egy barátot látogat meg",
-      "besucht",
-      "einen Freund"
-    ],
-    [
-      "fényképeket készít",
-      "macht",
-      "Fotos"
-    ],
-    [
-      "újságot olvas",
-      "liest",
-      "die Zeitung"
-    ],
-    [
-      "telefonál",
-      "telefoniert",
-      ""
-    ],
-    [
-      "futni megy",
-      "geht",
-      "joggen"
-    ],
-    [
-      "zöldséget vásárol",
-      "kauft",
-      "Gemüse"
-    ],
-    [
-      "vacsorát készít",
-      "kocht",
-      "das Abendessen"
-    ],
-    [
-      "sakkozik",
-      "spielt",
-      "Schach"
-    ],
-    [
-      "levelet kap",
-      "bekommt",
-      "einen Brief"
-    ],
-    [
-      "sokat dolgozik",
-      "arbeitet",
-      "viel"
-    ],
-    [
-      "almát eszik",
-      "isst",
-      "einen Apfel"
-    ],
-    [
-      "körtét eszik",
-      "isst",
-      "eine Birne"
-    ],
-    [
-      "levest eszik",
-      "isst",
-      "Suppe"
-    ],
-    [
-      "salátát eszik",
-      "isst",
-      "Salat"
-    ],
-    [
-      "narancslevet iszik",
-      "trinkt",
-      "Orangensaft"
-    ],
-    [
-      "tejet iszik",
-      "trinkt",
-      "Milch"
-    ],
-    [
-      "egy regényt olvas",
-      "liest",
-      "einen Roman"
-    ],
-    [
-      "egy magazint olvas",
-      "liest",
-      "eine Zeitschrift"
-    ],
-    [
-      "egy verset olvas",
-      "liest",
-      "ein Gedicht"
-    ],
-    [
-      "egy történetet ír",
-      "schreibt",
-      "eine Geschichte"
-    ],
-    [
-      "egy üzenetet ír",
-      "schreibt",
-      "eine Nachricht"
-    ],
-    [
-      "egy e-mailt ír",
-      "schreibt",
-      "eine E-Mail"
-    ],
-    [
-      "egy dalt hallgat",
-      "hört",
-      "ein Lied"
-    ],
-    [
-      "rádiót hallgat",
-      "hört",
-      "Radio"
-    ],
-    [
-      "egy podcastot hallgat",
-      "hört",
-      "einen Podcast"
-    ],
-    [
-      "egy dokumentumfilmet néz",
-      "schaut",
-      "eine Dokumentation"
-    ],
-    [
-      "egy sorozatot néz",
-      "schaut",
-      "eine Serie"
-    ],
-    [
-      "egy képet fest",
-      "malt",
-      "ein Bild"
-    ],
-    [
-      "egy virágot rajzol",
-      "zeichnet",
-      "eine Blume"
-    ],
-    [
-      "egy házat rajzol",
-      "zeichnet",
-      "ein Haus"
-    ],
-    [
-      "gyümölcsöt vásárol",
-      "kauft",
-      "Obst"
-    ],
-    [
-      "sajtot vásárol",
-      "kauft",
-      "Käse"
-    ],
-    [
-      "rizst vásárol",
-      "kauft",
-      "Reis"
-    ],
-    [
-      "tésztát főz",
-      "kocht",
-      "Nudeln"
-    ],
-    [
-      "levest főz",
-      "kocht",
-      "Suppe"
-    ],
-    [
-      "süteményt süt",
-      "backt",
-      "Kuchen"
-    ],
-    [
-      "kenyeret süt",
-      "backt",
-      "Brot"
-    ],
-    [
-      "egy ajándékot csomagol",
-      "verpackt",
-      "ein Geschenk"
-    ],
-    [
-      "egy csomagot küld",
-      "verschickt",
-      "ein Paket"
-    ],
-    [
-      "egy levelet küld",
-      "verschickt",
-      "einen Brief"
-    ],
-    [
-      "egy ablakot nyit ki",
-      "öffnet",
-      "ein Fenster"
-    ],
-    [
-      "egy ajtót nyit ki",
-      "öffnet",
-      "eine Tür"
-    ],
-    [
-      "egy lámpát kapcsol fel",
-      "schaltet",
-      "eine Lampe ein"
-    ],
-    [
-      "egy asztalt tisztít meg",
-      "reinigt",
-      "einen Tisch"
-    ],
-    [
-      "egy szobát takarít ki",
-      "putzt",
-      "ein Zimmer"
-    ],
-    [
-      "virágokat öntöz",
-      "gießt",
-      "Blumen"
-    ],
-    [
-      "egy növényt ültet",
-      "pflanzt",
-      "eine Pflanze"
-    ],
-    [
-      "úszni megy",
-      "geht",
-      "schwimmen"
-    ],
-    [
-      "biciklizik",
-      "fährt",
-      "Fahrrad"
-    ],
-    [
-      "autót vezet",
-      "fährt",
-      "Auto"
-    ],
-    [
-      "buszra vár",
-      "wartet",
-      "auf einen Bus"
-    ],
-    [
-      "vonatra vár",
-      "wartet",
-      "auf einen Zug"
-    ],
-    [
-      "egy térképet néz",
-      "betrachtet",
-      "eine Karte"
-    ],
-    [
-      "egy címet keres",
-      "sucht",
-      "eine Adresse"
-    ],
-    [
-      "egy kulcsot keres",
-      "sucht",
-      "einen Schlüssel"
-    ],
-    [
-      "egy szót keres",
-      "sucht",
-      "ein Wort"
-    ],
-    [
-      "angolul tanul",
-      "lernt",
-      "Englisch"
-    ],
-    [
-      "franciául tanul",
-      "lernt",
-      "Französisch"
-    ],
-    [
-      "egy nyelvet gyakorol",
-      "übt",
-      "eine Sprache"
-    ],
-    [
-      "egy kérdést tesz fel",
-      "stellt",
-      "eine Frage"
-    ],
-    [
-      "egy választ keres",
-      "sucht",
-      "eine Antwort"
-    ],
-    [
-      "egy problémát old meg",
-      "löst",
-      "ein Problem"
-    ],
-    [
-      "egy feladatot végez el",
-      "erledigt",
-      "eine Aufgabe"
-    ],
-    [
-      "egy tervet készít",
-      "erstellt",
-      "einen Plan"
-    ],
-    [
-      "egy időpontot egyeztet",
-      "vereinbart",
-      "einen Termin"
-    ],
-    [
-      "egy jegyet vesz",
-      "kauft",
-      "eine Fahrkarte"
-    ],
-    [
-      "egy könyvet kölcsönöz",
-      "leiht",
-      "ein Buch aus"
-    ],
-    [
-      "egy filmet ajánl",
-      "empfiehlt",
-      "einen Film"
-    ],
-    [
-      "egy barátnak segít",
-      "hilft",
-      "einem Freund"
-    ],
-    [
-      "egy kollégának segít",
-      "hilft",
-      "einem Kollegen"
-    ]
-  ]
+// Személyindexek: én, te, ő, mi, ti, ők. Felszólítás: te, ti.
+export const subjects = [
+  ["én", "ich", 0],
+  ["te", "du", 1],
+  ["mi", "wir", 3],
+  ["ti", "ihr", 4],
+  ["az orvos", "der Arzt", 2],
+  ["a szomszéd", "der Nachbar", 2],
+  ["a barátom", "mein Freund", 2],
+  ["a szakács", "der Koch", 2],
+  ["a mérnök", "der Ingenieur", 2],
+  ["az édesanyám", "meine Mutter", 2],
+  ["az édesapám", "mein Vater", 2],
+  ["a könyvtáros", "der Bibliothekar", 2],
+  ["a pincér", "der Kellner", 2],
+  ["a festő", "der Maler", 2],
+  ["a zenész", "der Musiker", 2],
+  ["a rendőr", "der Polizist", 2],
+  ["a szerelő", "der Mechaniker", 2],
+  ["a kertész", "der Gärtner", 2],
+  ["a postás", "der Briefträger", 2],
+  ["a fordító", "der Übersetzer", 2],
+  ["a kutató", "der Forscher", 2],
+  ["a gyógyszerész", "der Apotheker", 2],
+  ["a fodrász", "der Friseur", 2],
+  ["a turista", "der Tourist", 2],
+  ["a sportoló", "der Sportler", 2],
+  ["a kollégám", "mein Kollege", 2],
+  ["a nagymamám", "meine Großmutter", 2],
+  ["a nagypapám", "mein Großvater", 2],
+  ["a titkárnő", "die Sekretärin", 2],
+  ["a tanárnő", "die Lehrerin", 2],
+  ["a diáklány", "die Schülerin", 2],
+  ["a doktornő", "die Ärztin", 2],
+  ["a szomszédasszony", "die Nachbarin", 2],
+  ["a barátnőm", "meine Freundin", 2],
+  ["a művész", "der Künstler", 2],
+  ["a fotós", "der Fotograf", 2],
+  ["az újságíró", "der Journalist", 2],
+  ["a programozó", "der Programmierer", 2],
+  ["az építész", "der Architekt", 2],
+  ["a boltos", "der Ladenbesitzer", 2],
+  ["a vendég", "der Gast", 2],
+  ["a vásárló", "der Kunde", 2],
+  ["az utas", "der Fahrgast", 2],
+  ["a munkás", "der Arbeiter", 2],
+  ["a szerző", "der Autor", 2],
+  ["a színész", "der Schauspieler", 2],
+  ["a színésznő", "die Schauspielerin", 2],
+  ["a tanár", "der Lehrer", 2],
+  ["a diák", "der Schüler", 2],
+  ["a lány", "das Mädchen", 2],
+  ["a fiú", "der Junge", 2],
+  ["a tanárok", "die Lehrer", 5],
+  ["a diákok", "die Schüler", 5],
+  ["a gyerekek", "die Kinder", 5],
+  ["egy tanár", "ein Lehrer", 2],
+  ["egy diák", "ein Schüler", 2],
+];
+export const contexts = [
+  ["", ""],
+  ["ma", "heute"],
+  ["délután", "am Nachmittag"],
+  ["este", "am Abend"],
+  ["otthon", "zu Hause"],
+  ["az iskolában", "in der Schule"],
+  ["a könyvtárban", "in der Bibliothek"],
+  ["reggel", "morgens"],
+  ["mindennap", "jeden Tag"],
+  ["holnap", "morgen"],
+  ["hétfőn", "am Montag"],
+  ["kedden", "am Dienstag"],
+  ["szerdán", "am Mittwoch"],
+  ["csütörtökön", "am Donnerstag"],
+  ["pénteken", "am Freitag"],
+  ["szombaton", "am Samstag"],
+  ["vasárnap", "am Sonntag"],
+  ["délelőtt", "vormittags"],
+  ["délben", "mittags"],
+  ["éjszaka", "nachts"],
+  ["hétvégén", "am Wochenende"],
+  ["minden reggel", "jeden Morgen"],
+  ["minden este", "jeden Abend"],
+  ["ezen a héten", "diese Woche"],
+  ["jövő héten", "nächste Woche"],
+  ["nyáron", "im Sommer"],
+  ["télen", "im Winter"],
+  ["tavasszal", "im Frühling"],
+  ["ősszel", "im Herbst"],
+];
+export const clauses = {
+  present: ["amikor csend van", "wenn es ruhig ist"],
+  past: ["amikor csend volt", "als es ruhig war"],
+  conditional: ["ha csend lenne", "wenn es ruhig wäre"],
+  command: ["ha csend van", "wenn es ruhig ist"],
 };
+export const verbs = {
+  tell: [
+    "mesélek mesélsz mesél mesélünk meséltek mesélnek",
+    "meséltem meséltél mesélt meséltünk meséltetek meséltek",
+    "mesélnék mesélnél mesélne mesélnénk mesélnétek mesélnének",
+    "mesélj meséljetek",
+    "erzähle erzählst erzählt erzählen erzählt erzählen",
+    "erzählte erzähltest erzählte erzählten erzähltet erzählten",
+    "erzählen",
+    "erzähl erzählt",
+  ],
+  photo: [
+    "fényképezem fényképezed fényképezi fényképezzük fényképezitek fényképezik",
+    "fényképeztem fényképezted fényképezte fényképeztük fényképeztétek fényképezték",
+    "fényképezném fényképeznéd fényképezné fényképeznénk fényképeznétek fényképeznék",
+    "fényképezd fényképezzétek",
+    "fotografiere fotografierst fotografiert fotografieren fotografiert fotografieren",
+    "fotografierte fotografiertest fotografierte fotografierten fotografiertet fotografierten",
+    "fotografieren",
+    "fotografiere fotografiert",
+  ],
+  topic: [
+    "beszélek beszélsz beszél beszélünk beszéltek beszélnek",
+    "beszéltem beszéltél beszélt beszéltünk beszéltetek beszéltek",
+    "beszélnék beszélnél beszélne beszélnénk beszélnétek beszélnének",
+    "beszélj beszéljetek",
+    "spreche sprichst spricht sprechen sprecht sprechen",
+    "sprach sprachst sprach sprachen spracht sprachen",
+    "sprechen",
+    "sprich sprecht",
+  ],
+  report: [
+    "írok írsz ír írunk írtok írnak",
+    "írtam írtál írt írtunk írtatok írtak",
+    "írnék írnál írna írnánk írnátok írnának",
+    "írj írjatok",
+    "schreibe schreibst schreibt schreiben schreibt schreiben",
+    "schrieb schriebst schrieb schrieben schriebt schrieben",
+    "schreiben",
+    "schreib schreibt",
+  ],
+  study: [
+    "elemzem elemzed elemzi elemezzük elemzitek elemzik",
+    "elemeztem elemezted elemezte elemeztük elemeztétek elemezték",
+    "elemezném elemeznéd elemezné elemeznénk elemeznétek elemeznék",
+    "elemezd elemezzétek",
+    "analysiere analysierst analysiert analysieren analysiert analysieren",
+    "analysierte analysiertest analysierte analysierten analysiertet analysierten",
+    "analysieren",
+    "analysiere analysiert",
+  ],
+  read: [
+    "olvasok olvasol olvas olvasunk olvastok olvasnak",
+    "olvastam olvastál olvasott olvastunk olvastatok olvastak",
+    "olvasnék olvasnál olvasna olvasnánk olvasnátok olvasnának",
+    "olvass olvassatok",
+    "lese liest liest lesen lest lesen",
+    "las lasest las lasen last lasen",
+    "lesen",
+    "lies lest",
+  ],
+  draw: [
+    "rajzolok rajzolsz rajzol rajzolunk rajzoltok rajzolnak",
+    "rajzoltam rajzoltál rajzolt rajzoltunk rajzoltatok rajzoltak",
+    "rajzolnék rajzolnál rajzolna rajzolnánk rajzolnátok rajzolnának",
+    "rajzolj rajzoljatok",
+    "zeichne zeichnest zeichnet zeichnen zeichnet zeichnen",
+    "zeichnete zeichnetest zeichnete zeichneten zeichnetet zeichneten",
+    "zeichnen",
+    "zeichne zeichnet",
+  ],
+  quality: [
+    "vagyok vagy vagy vagyunk vagytok vannak",
+    "voltam voltál volt voltunk voltatok voltak",
+    "lennék lennél lenne lennénk lennétek lennének",
+    "légy legyetek",
+    "bin bist ist sind seid sind",
+    "war warst war waren wart waren",
+    "sein",
+    "sei seid",
+  ],
+};
+export const conditional = "würde würdest würde würden würdet würden";
+export const objects = {
+  text: [
+    ["könyvet", "könyveket", "ein Buch", "Bücher"],
+    ["levelet", "leveleket", "einen Brief", "Briefe"],
+    ["verset", "verseket", "ein Gedicht", "Gedichte"],
+    ["mesét", "meséket", "ein Märchen", "Märchen"],
+    ["regényt", "regényeket", "einen Roman", "Romane"],
+    ["cikket", "cikkeket", "einen Artikel", "Artikel"],
+    ["újságot", "újságokat", "eine Zeitung", "Zeitungen"],
+  ],
+  image: [
+    ["házat", "házakat", "ein Haus", "Häuser"],
+    ["fát", "fákat", "einen Baum", "Bäume"],
+    ["virágot", "virágokat", "eine Blume", "Blumen"],
+    ["kutyát", "kutyákat", "einen Hund", "Hunde"],
+    ["macskát", "macskákat", "eine Katze", "Katzen"],
+    ["kört", "köröket", "einen Kreis", "Kreise"],
+    ["csillagot", "csillagokat", "einen Stern", "Sterne"],
+  ],
+};
+// Alap-, közép- és felsőfok, egyes és többes számban.
+export const qualities = [
+  [
+    "türelmes",
+    "türelmesebb",
+    "legtürelmesebb",
+    "geduldig",
+    "geduldiger",
+    "am geduldigsten",
+  ],
+  [
+    "figyelmes",
+    "figyelmesebb",
+    "legfigyelmesebb",
+    "aufmerksam",
+    "aufmerksamer",
+    "am aufmerksamsten",
+  ],
+  [
+    "csendes",
+    "csendesebb",
+    "legcsendesebb",
+    "ruhig",
+    "ruhiger",
+    "am ruhigsten",
+  ],
+  [
+    "óvatos",
+    "óvatosabb",
+    "legóvatosabb",
+    "vorsichtig",
+    "vorsichtiger",
+    "am vorsichtigsten",
+  ],
+];
