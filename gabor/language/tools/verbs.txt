@@ -1,0 +1,99 @@
+hu|a kisfiú|a kislány|a két kisfiú|a kisfiúk|ma|tegnap|itt|a kertben
+olvas olvassa olvassák olvasta olvasták
+másol másolja másolják másolta másolták
+ismétel ismétli ismétlik ismételte ismételték
+ír írja írják írta írták
+lát látja látják látta látták
+rajzol rajzolja rajzolják rajzolta rajzolták
+keres keresi keresik kereste keresték
+vásárol vásárolja vásárolják vásárolta vásárolták
+eszik eszi eszik ette ették
+mos mossa mossák mosta mosták
+fr|le petit garçon|la petite fille|les deux petits garçons|les petits garçons|aujourd’hui|hier|ici|au jardin
+lit lisent lu
+copie copient copié
+répète répètent répété
+écrit écrivent écrit
+voit voient vu
+dessine dessinent dessiné
+cherche cherchent cherché
+achète achètent acheté
+mange mangent mangé
+lave lavent lavé
+es|el niño pequeño|la niña pequeña|los dos niños pequeños|los niños pequeños|hoy|ayer|aquí|en el jardín
+lee leen leyó leyeron
+copia copian copió copiaron
+repite repiten repitió repitieron
+escribe escriben escribió escribieron
+ve ven vio vieron
+dibuja dibujan dibujó dibujaron
+busca buscan buscó buscaron
+compra compran compró compraron
+come comen comió comieron
+lava lavan lavó lavaron
+it|il bambino piccolo|la bambina piccola|i due bambini piccoli|i bambini piccoli|oggi|ieri|qui|nel giardino
+legge leggono letto
+copia copiano copiato
+ripete ripetono ripetuto
+scrive scrivono scritto
+vede vedono visto
+disegna disegnano disegnato
+cerca cercano cercato
+compra comprano comprato
+mangia mangiano mangiato
+lava lavano lavato
+ru|маленький мальчик|маленькая девочка|два маленьких мальчика|маленькие мальчики|сегодня|вчера|здесь|в саду
+читает читают читал
+переписывает переписывают переписывал
+повторяет повторяют повторял
+пишет пишут писал
+видит видят увидел
+рисует рисуют рисовал
+ищет ищут искал
+покупает покупают купил
+ест едят ел
+моет моют мыл
+ja|小さな男の子|小さな女の子|二人の小さな男の子|小さな男の子たち|今日|昨日|ここ|庭
+読みます 読む 読まない 読んだ 読まなかった
+書き写します 書き写す 書き写さない 書き写した 書き写さなかった
+繰り返します 繰り返す 繰り返さない 繰り返した 繰り返さなかった
+書きます 書く 書かない 書いた 書かなかった
+見ます 見る 見ない 見た 見なかった
+描きます 描く 描かない 描いた 描かなかった
+探します 探す 探さない 探した 探さなかった
+買います 買う 買わない 買った 買わなかった
+食べます 食べる 食べない 食べた 食べなかった
+洗います 洗う 洗わない 洗った 洗わなかった
+la|puer parvus|puella parva|duo pueri parvi|pueri parvi|hodie|heri|hic|in horto
+legit legunt legebat legebant
+describit describunt describebat describebant
+repetit repetunt repetebat repetebant
+scribit scribunt scribebat scribebant
+videt vident videbat videbant
+delineat delineant delineabat delineabant
+quaerit quaerunt quaerebat quaerebant
+emit emunt emebat emebant
+edit edunt edebat edebant
+lavat lavant lavabat lavabant
+ar|الولد الصغير|البنت الصغيرة|الولدان الصغيران|الأولاد الصغار|اليوم|أمس|هنا|في الحديقة
+يقرأ تقرأ يقرآن يقرؤون قرأ قرأت قرآ قرؤوا
+ينسخ تنسخ ينسخان ينسخون نسخ نسخت نسخا نسخوا
+يكرر تكرر يكرران يكررون كرر كررت كررا كرروا
+يكتب تكتب يكتبان يكتبون كتب كتبت كتبا كتبوا
+يرى ترى يريان يرون رأى رأت رأيا رأوا
+يرسم ترسم يرسمان يرسمون رسم رسمت رسما رسموا
+يبحث_عن تبحث_عن يبحثان_عن يبحثون_عن بحث_عن بحثت_عن بحثا_عن بحثوا_عن
+يشتري تشتري يشتريان يشترون اشترى اشترت اشتريا اشتروا
+يأكل تأكل يأكلان يأكلون أكل أكلت أكلا أكلوا
+يغسل تغسل يغسلان يغسلون غسل غسلت غسلا غسلوا
+zh|小男孩|小女孩|两个小男孩|小男孩们|今天|昨天|在这里|在花园里
+读
+抄写
+重复
+写
+看见
+画
+找
+买
+吃
+洗

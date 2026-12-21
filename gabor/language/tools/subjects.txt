@@ -1,0 +1,9 @@
+hu|a férfi tanár|a tanárnő|a két tanár|a tanárok|a fiúdiák|a diáklány|a két diák|a diákok|a férfi|a nő|a két férfi|a férfiak
+fr|le professeur|la professeure|les deux professeurs|les professeurs|l’étudiant|l’étudiante|les deux étudiants|les étudiants|l’homme|la femme|les deux hommes|les hommes
+es|el profesor|la profesora|los dos profesores|los profesores|el estudiante|la estudiante|los dos estudiantes|los estudiantes|el hombre|la mujer|los dos hombres|los hombres
+it|il professore|la professoressa|i due professori|i professori|lo studente|la studentessa|i due studenti|gli studenti|l’uomo|la donna|i due uomini|gli uomini
+ru|учитель|учительница|два учителя|учителя|студент|студентка|два студента|студенты|мужчина|женщина|двое мужчин|мужчины
+ja|男の先生|女の先生|二人の男の先生|男の先生たち|男子学生|女子学生|二人の男子学生|男子学生たち|男性|女性|二人の男性|男性たち
+la|magister|magistra|duo magistri|magistri|discipulus|discipula|duo discipuli|discipuli|vir|femina|duo viri|viri
+ar|المعلم|المعلمة|المعلمان|المعلمون|الطالب|الطالبة|الطالبان|الطلاب|الرجل|المرأة|الرجلان|الرجال
+zh|男老师|女老师|两位男老师|男老师们|男学生|女学生|两个男学生|男学生们|男人|女人|两个男人|男人们
