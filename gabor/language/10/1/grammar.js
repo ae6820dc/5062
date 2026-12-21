@@ -189,8 +189,9 @@ export function pattern(plan) {
         s +
         time +
         place +
-        (n ? (p ? "没" : "不") : "") +
-        v[0] +
+        (n && !p && verb === 4
+          ? "看不见"
+          : (n ? (p ? "没" : "不") : "") + v[0]) +
         (p && !n ? "了" : "") +
         o +
         (q ? "吗？" : e ? "！" : "。");
