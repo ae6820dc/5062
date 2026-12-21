@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="192.png" />
+    <meta name="apple-mobile-web-app-title" content="Mondatgenerátor HUN - JA" />
+    <meta name="application-name" content="Mondatgenerátor HUN - JA" />
+    <title>Mondatgenerátor HUN - JA</title>
+    <link rel="apple-touch-icon" href="180.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Mondatgenerátor</h1>
+      <button id="menu" aria-label="Beállítások">⋮</button>
+    </header>
+    <main>
+      <section>
+        <small>🇭🇺 Magyar</small>
+        <p id="hu"></p>
+      </section>
+      <section>
+        <small>🇯🇵 日本語</small>
+        <p id="ja" lang="ja"></p>
+      </section>
+      <button id="start">▶ Automatikus indítás</button
+      ><button id="next">⤨ Új véletlen mondat</button>
+      <div id="status" role="status"></div>
+    </main>
+    <dialog id="settings">
+      <h2>Beállítások</h2>
+      <label
+        >Felolvasási sebesség
+        <input id="rate" type="number" min=".5" max="2" step=".1" /></label
+      ><label
+        >Szünet a nyelvek között (mp)
+        <input id="pause" type="number" min="0" max="60" step=".5" /></label
+      ><label
+        >Szünet a mondatok között (mp)
+        <input id="gap" type="number" min="0" max="60" step=".5" /></label
+      ><label
+        >Sorrend
+        <select id="order">
+          <option value="hu">Magyar – japán</option>
+          <option value="ja">Japán – magyar</option>
+        </select></label
+      ><label
+        >Mondathossz
+        <select id="length"></select
+      ></label>
+      <label
+        >Nyelvtani nehézség
+        <select id="level"></select
+      ></label>
+      <details>
+        <summary>Mondattípusok</summary>
+        <div id="types"></div>
+      </details>
+      <small>A nehézség az időviszonyt választja ki.</small>
+      <button id="stats">Statisztika</button>
+      <button id="copy">Mondatpár másolása</button>
+      <button id="share">Megosztás</button> <button id="about">Névjegy</button>
+      <button id="close">Bezárás</button>
+    </dialog>
+    <dialog id="report">
+      <header>
+        <h2>Statisztika</h2>
+        <button id="back">Vissza</button>
+      </header>
+      <div id="data"></div>
+      <button id="reset">Használati adatok nullázása</button>
+    </dialog>
+    <dialog id="info">
+      <h2>Mondatgenerátor</h2>
+      Magyar–japán · 1.0<br />Program ID
+      <code>aa52890c8c2faeacb9d44f99f32403a8</code
+      ><a href="readme.html">Dokumentáció és licencek</a>
+      <form method="dialog"><button>Vissza</button></form>
+    </dialog>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
