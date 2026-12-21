@@ -1,0 +1,173 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font: 18px system-ui;
+  margin: auto;
+  max-width: 760px;
+  padding: 20px;
+  color: #171717;
+  background: #fff;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+h1 {
+  font-size: 26px;
+}
+section {
+  background: #f1f1f1;
+  border-radius: 20px;
+  padding: 22px;
+  margin: 16px 0;
+}
+small {
+  color: #555;
+}
+p {
+  font-size: clamp(24px, 5vw, 36px);
+  font-weight: 650;
+  margin: 12px 0;
+  line-height: 1.35;
+}
+button {
+  font: inherit;
+  border: 0;
+  border-radius: 24px;
+  padding: 14px;
+  background: #171717;
+  color: white;
+  cursor: pointer;
+}
+main > button {
+  width: 100%;
+  margin: 6px 0;
+}
+button:disabled {
+  opacity: 0.5;
+}
+dialog {
+  border: 0;
+  border-radius: 20px;
+  width: min(92%, 480px);
+  padding: 24px;
+}
+dialog::backdrop {
+  background: #0007;
+}
+label {
+  display: block;
+  margin: 15px 0;
+}
+input,
+select {
+  font: inherit;
+  max-width: 100%;
+}
+#status {
+  font-size: 14px;
+  color: #555;
+}
+body {
+  color: #162336;
+  padding: clamp(12px, 4vw, 28px);
+}
+section {
+  background: #f2f5f8;
+  min-height: 145px;
+  overflow-wrap: anywhere;
+}
+section + section {
+  background: #f8f5ef;
+}
+button {
+  background: #182f46;
+}
+#menu {
+  font-size: 26px;
+  padding: 4px 18px;
+}
+#next,
+dialog button {
+  background: #e8eef4;
+  color: #172e44;
+}
+dialog {
+  max-height: 90dvh;
+  color: inherit;
+  padding: 18px;
+}
+dialog button,
+dialog a {
+  display: block;
+  width: 100%;
+  margin: 12px auto;
+  text-align: center;
+}
+dialog header {
+  position: sticky;
+  top: -18px;
+  background: white;
+}
+#back {
+  width: auto;
+  margin: 0;
+}
+label,
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+  gap: 8px;
+  cursor: pointer;
+}
+input,
+select {
+  width: 44%;
+  border: 1px solid #ccd5de;
+  border-radius: 10px;
+  padding: 9px;
+  background: white;
+  color: inherit;
+}
+input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+}
+details {
+  margin: 18px 0;
+}
+summary:after {
+  content: "＋";
+}
+details[open] summary:after {
+  content: "−";
+}
+dl {
+  font-size: 15px;
+  display: grid;
+  grid-template-columns: 55% 45%;
+  row-gap: 8px;
+}
+dd {
+  margin: 0;
+  text-align: right;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+#close {
+  background: #182f46;
+  color: white;
+}
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #2687cb;
+}
+p,
+code,
+dd {
+  overflow-wrap: anywhere;
+}
