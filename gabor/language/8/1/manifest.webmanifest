@@ -1,0 +1,24 @@
+{
+  "name": "Mondatgenerátor HUN - LA",
+  "short_name": "Mondatgenerátor HUN - LA",
+  "id": "/5062/gabor/language/8/1/6b0ed0aca5348ca41c68aa11ee35b44f",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "lang": "hu",
+  "description": "Kétnyelvű mondatgyakorlás felolvasással"
+}
