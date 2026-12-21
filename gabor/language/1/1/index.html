@@ -1,8 +1,86 @@
-<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><title>Mondatgenerátor</title><style>*{box-sizing:border-box}body{font:18px system-ui;margin:auto;max-width:760px;padding:20px;color:#171717;background:#fff}header{display:flex;align-items:center;justify-content:space-between}h1{font-size:26px}section{background:#f1f1f1;border-radius:20px;padding:22px;margin:16px 0}small{color:#555}p{font-size:clamp(24px,5vw,36px);font-weight:650;margin:12px 0;line-height:1.35}button{font:inherit;border:0;border-radius:24px;padding:14px;background:#171717;color:white;cursor:pointer}main>button{width:100%;margin:6px 0}button:disabled{opacity:.5}dialog{border:0;border-radius:20px;width:min(92%,480px);padding:24px}dialog::backdrop{background:#0007}label{display:block;margin:15px 0}input,select{font:inherit;max-width:100%}#status{font-size:14px;color:#555}</style></head><body><header><h1>Mondatgenerátor</h1><button id="menu" aria-label="Beállítások">⋮</button></header><main><section><small>🇭🇺 Magyar</small><p id="hu"></p></section><section><small>🇩🇪 Deutsch</small><p id="de"></p></section><button id="start">▶ Automatikus indítás</button><button id="next">⤨ Új véletlen mondat</button><div id="status" role="status"></div></main><dialog id="settings"><h2>Beállítások</h2><label>Felolvasási sebesség <input id="rate" type="number" min=".5" max="2" step=".1"></label><label>Szünet a nyelvek között (mp) <input id="pause" type="number" min="0" max="60" step=".5"></label><label>Szünet a mondatok között (mp) <input id="gap" type="number" min="0" max="60" step=".5"></label><label>Sorrend <select id="order"><option value="hu">Magyar – német</option><option value="de">Német – magyar</option></select></label><button id="share">Megosztás</button> <button id="about">Névjegy</button> <button id="close">Bezárás</button></dialog><script src="dictionary.js"></script><script>
-const $=id=>document.getElementById(id),key='b7f91e4c63a028d5';let cfg={rate:1,pause:1,gap:2,order:'hu'},running=false,epoch=0,timer,utterance,previous='';try{Object.assign(cfg,JSON.parse(localStorage.getItem(key)||'{}'))}catch{};for(const k of Object.keys(cfg)){$(k).value=cfg[k];$(k).onchange=()=>{cfg[k]=k==='order'?$(k).value:Math.max(Number($(k).min),Math.min(Number($(k).max),Number($(k).value)||0));$(k).value=cfg[k];try{localStorage.setItem(key,JSON.stringify(cfg))}catch{}}}
-const pick=a=>a[crypto.getRandomValues(new Uint32Array(1))[0]%a.length];function generate(){let h,d;do{const s=pick(vocabulary.subjects),t=pick(vocabulary.times),a=pick(vocabulary.actions);h=s[0]+' '+t[0]+' '+a[0]+'.';d=[s[1],a[1],t[1],a[2]].filter(Boolean).join(' ')+'.'}while(h===previous);previous=h;$('hu').textContent=h;$('de').textContent=d}
-function stop(msg='Leállítva'){running=false;epoch++;clearTimeout(timer);if('speechSynthesis'in window)speechSynthesis.cancel();utterance=null;$('start').textContent='▶ Automatikus indítás';$('status').textContent=msg}
-function wait(ms,id,fn){timer=setTimeout(()=>{if(running&&epoch===id)fn()},ms)}
-function speak(lang,id,done){if(!running||epoch!==id)return;const locale=lang==='hu'?'hu-HU':'de-DE';const voices=speechSynthesis.getVoices();const voice=voices.find(v=>v.lang.toLowerCase()===locale.toLowerCase()&&v.localService)||voices.find(v=>v.lang.toLowerCase().startsWith(lang));if(voices.length&&!voice){stop('Nem érhető el a szükséges beszédhang: '+locale);return}utterance=new SpeechSynthesisUtterance($(lang).textContent);utterance.lang=locale;utterance.rate=cfg.rate;if(voice)utterance.voice=voice;utterance.onend=()=>{if(running&&epoch===id)done()};utterance.onerror=e=>{if(running&&epoch===id)stop('Felolvasási hiba: '+e.error)};$('status').textContent=lang==='hu'?'Magyar felolvasás…':'Német felolvasás…';speechSynthesis.speak(utterance)}
-function cycle(id){if(!running||epoch!==id)return;generate();const first=cfg.order,second=first==='hu'?'de':'hu';speak(first,id,()=>wait(cfg.pause*1000,id,()=>speak(second,id,()=>wait(cfg.gap*1000,id,()=>cycle(id)))))}
-$('start').onclick=()=>{if(running){stop();return}if(!('speechSynthesis'in window)){stop('A böngésző nem támogatja a felolvasást.');return}running=true;epoch++;$('start').textContent='■ Leállítás';cycle(epoch)};$('next').onclick=()=>{stop('');generate()};$('menu').onclick=()=>$('settings').showModal();$('close').onclick=()=>$('settings').close();$('about').onclick=()=>alert('Mondatgenerátor 1.0\nProgram ID: 8f4c20e9a1d673b5\n'+vocabulary.subjects.length*vocabulary.times.length*vocabulary.actions.length+' mondatpár');$('share').onclick=async()=>{try{if(navigator.share)await navigator.share({title:document.title,url:location.href});else{await navigator.clipboard.writeText(location.href);alert('Link másolva')}}catch(e){if(e.name!=='AbortError')alert(location.href)}};generate();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});window.addEventListener('pagehide',()=>stop());</script></body></html>
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Mondatok EN" />
+    <meta name="application-name" content="Mondatok EN" />
+    <link rel="manifest" href="en.webmanifest" />
+    <link rel="icon" href="icon.svg" />
+    <title>Mondatgenerátor</title>
+    <link rel="apple-touch-icon" href="180.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Mondatgenerátor</h1>
+      <button id="menu" aria-label="Beállítások">⋮</button>
+    </header>
+    <main>
+      <section>
+        <small>🇭🇺 Magyar</small>
+        <p id="hu"></p>
+      </section>
+      <section>
+        <small>🇬🇧 English</small>
+        <p id="en" lang="en"></p>
+      </section>
+      <button id="start">▶ Automatikus indítás</button
+      ><button id="next">⤨ Új véletlen mondat</button>
+      <div id="status" role="status"></div>
+    </main>
+    <dialog id="settings">
+      <h2>Beállítások</h2>
+      <label
+        >Felolvasási sebesség
+        <input id="rate" type="number" min=".5" max="2" step=".1" /></label
+      ><label
+        >Szünet a nyelvek között (mp)
+        <input id="pause" type="number" min="0" max="60" step=".5" /></label
+      ><label
+        >Szünet a mondatok között (mp)
+        <input id="gap" type="number" min="0" max="60" step=".5" /></label
+      ><label
+        >Sorrend
+        <select id="order">
+          <option value="hu">Magyar – angol</option>
+          <option value="en">Angol – magyar</option>
+        </select></label
+      ><label
+        >Mondathossz
+        <select id="length"></select
+      ></label>
+      <label
+        >Nyelvtani nehézség
+        <select id="level"></select
+      ></label>
+      <details>
+        <summary>Mondattípusok</summary>
+        <div id="types"></div>
+      </details>
+      <small>A felszólítás minden nehézségnél jelen idejű.</small>
+      <button id="stats">Statisztika</button>
+      <button id="copy">Mondatpár másolása</button>
+      <button id="share">Megosztás</button> <button id="about">Névjegy</button>
+      <button id="close">Bezárás</button>
+    </dialog>
+    <dialog id="report">
+      <header>
+        <h2>Statisztika</h2>
+        <button id="back">Vissza</button>
+      </header>
+      <div id="data"></div>
+      <button id="reset">Használati adatok nullázása</button>
+    </dialog>
+    <dialog id="info">
+      <h2>Mondatgenerátor</h2>
+      Magyar–angol · 1.0<br />Program ID
+      <code>c1c4b46de2c3377354587cc5a5bbbc1e</code
+      ><a href="readme.html">Dokumentáció és licencek</a>
+      <form method="dialog"><button>Vissza</button></form>
+    </dialog>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

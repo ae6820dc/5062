@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="hu">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mondatgenerátor 1.0 · Magyar–angol</title>
+  <style>
+    body {
+      max-width: 48rem;
+      margin: auto;
+      padding: 1.3rem;
+      font: 1.08rem/1.6 system-ui;
+      color: #171717;
+      overflow-wrap: anywhere;
+    }
+    h1,
+    h2 {
+      line-height: 1.25;
+    }
+    h2 {
+      margin-top: 2rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    th,
+    td {
+      text-align: right;
+      border-bottom: 1px solid #ddd;
+      padding: 0.42rem;
+    }
+    th:first-child,
+    td:first-child {
+      text-align: left;
+    }
+    a {
+      color: #154979;
+    }
+    li {
+      margin-bottom: 0.55rem;
+    }
+  </style>
+  <a href="index.html">← Vissza a mondatokhoz</a>
+  <h1>Mondatgenerátor 1.0</h1>
+  <p>Magyar–angol · Program ID <code>c1c4b46de2c3377354587cc5a5bbbc1e</code></p>
+  <p>
+    Az Új véletlen mondat gomb új párt választ. Az automatikus indítás sorban
+    felolvassa a két szöveget, majd új párra lép. A ⋮ menüben állítható a
+    sebesség, a két szünet, a nyelvi sorrend, a hossz, a nehézség és a négy
+    mondattípus. Innen másolható a pár, megosztható az alkalmazás linkje, és
+    megnyitható a statisztika vagy a névjegy. A használati számlálók külön
+    nullázhatók. A beállításokat és a számlálókat a böngésző helyben menti. A
+    webhely adatainak törlése ezeket is törölheti.
+  </p>
+  <h2>Szókészlet</h2>
+  <table>
+    <tr>
+      <th>News</th>
+      <th>Magyar</th>
+      <th>Angol</th>
+    </tr>
+    <tr>
+      <td>Fájlok</td>
+      <td>7</td>
+      <td>7</td>
+    </tr>
+    <tr>
+      <td>Beolvasott sorok</td>
+      <td>683 074</td>
+      <td>700 000</td>
+    </tr>
+    <tr>
+      <td>Számlálófejlécek</td>
+      <td>7</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Ismétlések</td>
+      <td>591 169</td>
+      <td>600 000</td>
+    </tr>
+    <tr>
+      <td>Egyedi bejegyzések</td>
+      <td>91 898</td>
+      <td>100 000</td>
+    </tr>
+    <tr>
+      <td>Azonosított lemmák</td>
+      <td>72 880</td>
+      <td>25 017</td>
+    </tr>
+    <tr>
+      <td>Aktív News-tételek</td>
+      <td>10 594</td>
+      <td>2 513</td>
+    </tr>
+    <tr>
+      <td>Feldolgozásra vár</td>
+      <td>81 304</td>
+      <td>97 487</td>
+    </tr>
+    <tr>
+      <td>Aktív címszavak minden forrásból</td>
+      <td>12 994</td>
+      <td>11 943</td>
+    </tr>
+  </table>
+  <p>
+    A 191 898 egyedi News-tételből 13 107 aktív (6,83%). A teljes aktív szótár
+    24 937 nyelvenként külön számolt címszót és a ténylegesen használt magyar
+    tárgyesettel és -ról/-ről alakokkal együtt 34 070 különböző alakot
+    tartalmaz. A sablonok saját szavait ez a mutató nem számolja. A pairs.json,
+    dictionary.js és inventory.json együtt 874 715 bájt.
+  </p>
+  <p>
+    A Numeric Dictionary 141 067 egyedi párjából 16 855 kapott független
+    megerősítést. A további 1 521 Wikiszótár-párral együtt 18 376 szópár
+    használható. A fennmaradó 124 212 numerikus pár és a 178 791 még nem aktív
+    News-tétel külön, egymással átfedő halmazok. A pending-*.json.gz fájlok
+    őrzik őket. A morph-*.json.gz a lemma- és szófaji találatokat, az
+    exceptions-en.json.gz a WordNet igei és főnévi kivételeit tartalmazza. Ezek
+    az állományok csak fejlesztéshez szükségesek.
+  </p>
+  <h2>Generálás és ellenőrzés</h2>
+  <p>
+    A motor 10 állítmányi keretet és 3 hosszúságot kombinál, így 30
+    alapszerkezete van. A 7 szemantikai kategóriához 10 kapcsolat tartozik.
+    Szópárt tanulni lehet, témáról beszélni, írni vagy olvasni, látható dolgot
+    rajzolni vagy fényképezni. Az ételhez evés, az italhoz ivás, a szöveghez
+    olvasás, az emberi tulajdonsághoz létige társul. A szópárgyakorlat mindkét
+    szövegben idézi a két alakot. Önálló témaként 8 886, ábrázolható tárgyként 1
+    859 pár használható.
+  </p>
+  <p>
+    A rendszer kezeli a határozott és általános ragozást, a személyt és számot,
+    az angol segédigéket, a kérdő szórendet, a tagadást és a rendhagyó alakokat.
+    Egyszerű jelen és múlt, feltételes mód, folyamatos és befejezett jelen, jövő
+    és lehetőség választható. A felszólítás második személyű, minden szinten
+    elérhető. A véletlen választás előbb típus és keret, majd terv, személyhez
+    illő alany és kifejezés szerint történik. Közvetlenül egymást követő azonos
+    magyar vagy angol szöveg esetén új választás következik.
+  </p>
+  <h2>Hány mondat állítható elő?</h2>
+  <table>
+    <tr>
+      <th>A modell egzakt darabszámai</th>
+      <th>Darab</th>
+    </tr>
+    <tr>
+      <td>Szűrés előtti felső korlát</td>
+      <td>10 837 238 400</td>
+    </tr>
+    <tr>
+      <td>Nyelvtani szabályok után</td>
+      <td>706 409 468</td>
+    </tr>
+    <tr>
+      <td>Jelentéstani szűrés után</td>
+      <td>346 552 508</td>
+    </tr>
+    <tr>
+      <td>Egyedi magyar mondatok</td>
+      <td>313 114 568</td>
+    </tr>
+    <tr>
+      <td>Egyedi angol mondatok</td>
+      <td>293 180 332</td>
+    </tr>
+  </table>
+  <p>
+    A felső korlát 4 típus × 8 mód (felszólítással) × 43 alany × 3 hossz × 9
+    környezet (az üressel) × 10 keret × 29 170 kitöltés. A nyelvtani számhoz
+    minden érvényes tervhez hozzáadjuk az azonos szerepű kitöltések számát
+    (téma, határozott tárgy, határozatlan tárgy vagy tulajdonság). A
+    jelentéstani számhoz csak az adott keret kategóriáját vesszük. A különböző
+    párokat az alany, az állítmány, a bővítmény és a központozás együttesen
+    megkülönbözteti. Nyelvenként kategórián belül az egyedi szövegvázak számát
+    az egyedi kitöltések számával szorozzuk, majd összeadjuk a szorzatokat. Így
+    például a te és ti azonos angol alakja egyszer számít. Az összesítést külön
+    munkaszál végzi BigInt értékekkel.
+  </p>
+  <p>
+    A két nyelv összesen 6 516 237 314 szavát a vázak és kitöltések szószámából
+    számoljuk, a különálló gondolatjelet kihagyva. 150 szó/perc, egyszeres
+    sebesség, páronként 1 + 2 másodperc szünet mellett az egyszeri végigolvasás
+    becslése 3 646 152 449 másodperc, 60 769 207,48 perc, 1 012 820,12 óra, 42
+    200,84 nap vagy 115,54 év. A képlet a szószám 60-szorosa osztva a
+    percenkénti sebességgel, hozzáadva a szüneteket minden párhoz. Az egész
+    másodperceket lefelé kerekítjük, egy év 365,25 nap. A véletlen lejátszás
+    ismételhet.
+  </p>
+  <h2>Források és licencek</h2>
+  <ul>
+    <li>
+      <a
+        href="https://github.com/ae6820dc/9062/tree/32f081cbd2c2b67ae89c1b9b648fa3fdbbb33f9a"
+        >9062 forráspillanatkép</a
+      >
+      · news/1, Magyar Ispell 1.9, Németh László és Godó Ferenc,
+      <a href="dictionary-license.txt">MPL 2.0</a>. A
+      <a href="dictionary-source.txt">forrásjegyzékben</a> megadott
+      LibreOffice-revízió hu_HU.aff táblája oldja fel a morfológiai kódokat. A
+      news/2 angol listája SCOWL és GNU Aspell eredetű,
+      <a href="LICENSE-DICTIONARY.txt">jogi közlemények</a>.
+    </li>
+    <li>
+      Ugyanitt numeric_dictionary/1/1, valamint a szülőmappa forms.json fájlja.
+      FreeDict Project, Vony Attila és Bui Pol (1999), hun-eng 0.4.1 és eng-hun
+      0.2.1. A numerikus forrásból származó adatokra
+      <a href="COPYING">GPL 2.0</a> vonatkozik. A fogalomazonosítók csak
+      ellenőrzésre szolgálnak.
+    </li>
+    <li>
+      <a href="https://en.wiktionary.org/">Az angol Wikiszótár szerkesztői</a>,
+      <a href="https://kaikki.org/dictionary/Hungarian/"
+        >Kaikki magyar kivonat</a
+      >, módosított glosszák és szóalakok,
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a
+      >. A szócikkek előzményei az angol Wikiszótárban a magyar címszó alatt
+      érhetők el.
+      <a
+        href="https://github.com/nltk/nltk_data/blob/gh-pages/packages/corpora/wordnet.zip"
+        >Princeton WordNet 3.0</a
+      >, <a href="WORDNET.txt">licenc</a>.
+    </li>
+  </ul>
+  <p>
+    Újraépítés a célmappából a
+    <code>python build.py /út/9062 Hungarian.jsonl wordnet hu.aff</code>
+    paranccsal. A JSONL lenyomata az inventory.json fájlban van. A program
+    minden News-fájlt beolvas, NFC szerinti kisbetűs alakokat egyesít, ellenőrzi
+    a numerikus indexeket, a szófajt és a szótári jelentést. Több jelentést
+    külön párként őriz meg. Külső numerikus megerősítés nélkül csak első
+    jelentésű, közvetlen, egyszavas és News-kapcsolatú fordítást fogad el. A
+    főnévi keretekhez szótári esetformákat, a láthatósághoz WordNet-osztályokat
+    is ellenőriz.
+  </p>
+  <h2>Telepítés, frissítés és offline használat</h2>
+  <p>
+    Nyisd meg az <a href="index.html">angol alkalmazást</a> online. Androidon,
+    Windows alatt és asztali Chromium böngészőkben válaszd a telepítést a
+    böngésző menüjében. iPhone vagy iPad esetén a Safari Megosztás menüjében
+    válaszd a Főképernyőhöz adást. A rövid név Mondatok EN. Az első letöltés
+    befejeztével a generálás és a statisztika offline működik. Hiba esetén
+    próbáld újra online. A felolvasáshoz a készüléken telepített magyar és angol
+    hang kell. A szövegekben idézett idegen szavak kiejtése a választott hangtól
+    függ.
+  </p>
+  <p>
+    Az en.webmanifest azonosítója /5062/gabor/language/1/1/ után a Program ID. A
+    hatókör a saját mappa, az indítóoldal index.html?en=1. Külön sw.js és
+    gyorsítótár tartozik hozzá, a manifestet először a hálózatról kéri.
+    Kiadáskor a gyorsítótárhoz új véletlen hexadecimális kulcsot kell
+    választani. A régi 1/1 regisztráció azonos útvonalon frissül. A
+    d8a4c921f76e305b gyorsítótár csak a korábbi dictionary.js jelenléte és
+    kizárólag helyi útvonalak esetén törlődik. A mentési kulcsok különböznek.
+  </p>
+  <p>
+    Az 5062 főalkalmazás hatóköre lefedi az almappákat, de a workere csak a
+    saját nyitólapját szolgálja ki. A régi 1/1 és a
+    <a href="../../2/1/index.html">német 2/1</a> relatív ./ manifestazonosítója
+    Chromiumban egyaránt a webhely gyökerére oldódhat fel. Az új EN azonosító
+    ettől független. Más alkalmazás eltávolítása nem szükséges. A régi ikon
+    ugyanarra a lecserélt címre mutathat. Ellenőrizd az indítási címet, és csak
+    az elavult 1/1 parancsikont távolítsd el, ha zavaró. Ne töröld a webhely
+    adatait.
+  </p>
+  <h2>Tesztek és korlátok</h2>
+  <p>
+    A node test.mjs tízezer véletlen párt, mintamondatokat, a toldalékokat és az
+    ismétlésgátlást ellenőrzi. Kis szótárral teljes felsorolással is egyezett a
+    kombinatorika és a szószám. A browser_test.py Playwright alatt helyi
+    HTTP-kiszolgálóval (8117) a 320, 768 és 1280 képpontos nézetet, az offline
+    újratöltést, a beállításokat, a számlálókat, a vágólapot, valamint szimulált
+    felolvasást és megosztást vizsgálta. A migration_test.py a régi változatról
+    történő frissítést és a tárak szétválasztását ellenőrizte.
+  </p>
+  <p>
+    A pwa_test.py az 5062 szülőkönyvtárából indított 8118-as helyi
+    kiszolgálóval, Linux Chromium 156 ideiglenes profiljaiban, a böngésző
+    telepítési protokollján keresztül mind a hat sorrendben telepítette, külön
+    elindította és eltávolította a három alkalmazást. A fizikai készülékeken
+    megjelenő ikonokat, az áruházi vagy böngészőmenüs telepítést, a valódi
+    beszédhangokat és megosztópanelt, valamint a Windows, Android, iOS és iPadOS
+    működését nem ellenőriztük eszközön.
+  </p>
+  <p>
+    A nyelvi adatok gépi szűrésűek. Homonimák, szakterületi jelentések, elavult
+    alakok és szokatlan szókapcsolatok előfordulhatnak. A számok a
+    szabályrendszer eredményei. A több százmillió pár nem esett át egyenkénti
+    nyelvi lektoráláson. A több szóból álló, bizonytalan vagy hiányos elemzésű
+    tételek további feldolgozást igényelnek.
+  </p>
+</html>
