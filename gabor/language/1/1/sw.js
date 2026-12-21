@@ -1,5 +1,5 @@
-const cacheId = "f25778d2e286685dc4be4321279b8989";
-const old = ["d8a4c921f76e305b"];
+const cacheId = "e5239bd020f00e3347e0af6f25179462";
+const old = ["f25778d2e286685dc4be4321279b8989", "d8a4c921f76e305b"];
 const assets = [
   "./",
   "index.html",
