@@ -1,0 +1,40 @@
+name: Move Numeric Dictionary from 9062
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/migrate-numeric-dictionary-once.yml']
+permissions:
+  contents: write
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Transfer the exact pinned source tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e numeric_dictionary
+          src="$(mktemp -d)"
+          git -C "$src" init -q
+          git -C "$src" remote add origin https://github.com/ae6820dc/9062.git
+          git -C "$src" sparse-checkout init --cone
+          git -C "$src" sparse-checkout set numeric_dictionary
+          git -C "$src" fetch --depth=1 --filter=blob:none origin 9cb3adc5dfaf5ac5d097336a604e24031a022ee9
+          git -C "$src" checkout --detach FETCH_HEAD
+          test "$(git -C "$src" rev-parse HEAD:numeric_dictionary)" = 96994cf057098ca726c08a5b9ec0a6ae4605e5fc
+          cp -a "$src/numeric_dictionary" .
+          git add -f numeric_dictionary
+          test "$(git rev-parse "$(git write-tree):numeric_dictionary")" = 96994cf057098ca726c08a5b9ec0a6ae4605e5fc
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Move complete Numeric Dictionary from 9062"
+          for attempt in 1 2 3; do
+            git fetch --depth=1 origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
