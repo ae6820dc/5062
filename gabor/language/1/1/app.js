@@ -2,23 +2,23 @@ import { generator, types, lengths, levels } from "./grammar.js";
 import { lexicon } from "./semantics.js";
 import { player } from "./speech.js";
 import { report } from "./report.js";
+import { createStore } from "./storage.js";
 const $ = (id) => document.getElementById(id);
 const settingsKey = "f12249ca5602d9764bd05b99265bfad5",
   usageKey = "351e9248ae2bd256b62bfc4d48a245e7";
-function load(k) {
-  try {
-    return JSON.parse(localStorage.getItem(k));
-  } catch {
-    return null;
-  }
-}
-function store(k, value) {
-  try {
-    localStorage.setItem(k, JSON.stringify(value));
-  } catch {
-    $("status").textContent = "A mentés nem sikerült.";
-  }
-}
+const storageKeys = [settingsKey, usageKey];
+const saveStatus = $("saveStatus");
+const persistence = createStore(settingsKey, (key, ok) => {
+  failed[key] = !ok;
+  saveStatus.textContent = Object.values(failed).some(Boolean)
+    ? "A mentés nem sikerült."
+    : "";
+});
+const failed = {};
+$("start").disabled = $("next").disabled = $("menu").disabled = true;
+const restored = await Promise.all(storageKeys.map((key) => persistence.load(key)));
+const [savedSettings, savedUsage] = restored;
+const store = (key, value) => persistence.save(key, value);
 const cfg = {
   rate: 1,
   pause: 1,
@@ -27,7 +27,7 @@ const cfg = {
   length: -1,
   level: -1,
   types: types.map((_, i) => i),
-  ...load(settingsKey),
+  ...savedSettings,
 };
 const zero = {
   generated: 0,
@@ -37,7 +37,7 @@ const zero = {
   speechMs: 0,
   autoMs: 0,
 };
-const usage = { ...zero, ...load(usageKey) };
+const usage = { ...zero, ...savedUsage };
 const save = () => store(usageKey, usage);
 let lex, next, previous;
 function generate(auto = null) {
@@ -172,6 +172,9 @@ try {
   $("status").textContent = "A szótár betöltése nem sikerült.";
   console.error(e);
 }
+$("menu").disabled = false;
+// Mirror recovered or default settings without waiting for the first edit.
+store(settingsKey, cfg);
 $("copy").onclick = async () => {
   const text = previous?.join("\n");
   if (!text) return;
