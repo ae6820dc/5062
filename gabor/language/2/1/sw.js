@@ -1,5 +1,5 @@
-const cacheId = "f1f77fffed3dd027c0e408bd71b0e853";
-const old = ["2fd7c7e3d72d8ecb2b97ced8", "e7c194a83d602fb5"];
+const cacheId = "f1f77fffed3dd027c0e408bd71b0e853-v2";
+const old = ["f1f77fffed3dd027c0e408bd71b0e853", "2fd7c7e3d72d8ecb2b97ced8", "e7c194a83d602fb5"];
 const assets = [
   "./",
   "index.html",
@@ -10,6 +10,7 @@ const assets = [
   "512.png",
   "style.css",
   "app.js",
+  "storage.js",
   "speech.js",
   "dictionary.js",
   "semantics.js",
